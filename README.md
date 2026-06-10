@@ -189,6 +189,10 @@ Test coverage:
 | testCubicSpline.cpp | 7 | Knot interpolation, linearity, boundary clamping, validation |
 | testCSVParser.cpp | 9 | Filtering logic, field parsing, date conversion, edge cases |
 
+## Output
+
+![AAPL Implied Volatility Surface](assets/surface_output.png)
+
 ---
 
 ## Key design decisions
