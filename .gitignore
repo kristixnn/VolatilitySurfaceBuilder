@@ -67,3 +67,27 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Visual Studio
+x64/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.idb
+*.tlog
+*.lastbuildstate
+*.unsuccessfulbuild
+*.exe.recipe
+.vs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Data files — don't commit market data
+data/raw/
+data/processed/
+scripts/*.csv
+scripts/*.png
