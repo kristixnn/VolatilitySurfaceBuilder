@@ -121,7 +121,7 @@ Catch2 v3 is fetched automatically via CMake FetchContent — no manual installa
 ## Build instructions
 
 ```bash
-git clone https://github.com/yourusername/vol-surface-builder.git
+git clone https://github.com/kristixnn/vol-surface-builder.git
 cd vol-surface-builder
 mkdir build && cd build
 cmake ..
