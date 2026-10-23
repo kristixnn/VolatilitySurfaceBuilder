@@ -45,6 +45,7 @@ OptionRow CSVParser::parseRow(const std::string& line,
     return row;
 }
 
+/*
 bool CSVParser::shouldSkip(const OptionRow& row) {
     //double moneyness = row.strike / row.spot;
     //if (moneyness < 0.70 || moneyness>1.30)                return true;
@@ -55,7 +56,16 @@ bool CSVParser::shouldSkip(const OptionRow& row) {
     if ((row.ask - row.bid) > 0.30 * row.mid)            return true; // wide spread
     return false;
 }
+*/
+bool CSVParser::shouldSkip(const OptionRow& row) {
+    if (row.mid <= 0.0)                                  return true;
+    if (row.T < 0.0)                                    return true; // expired
 
+    // If volume/openInterest requirements are dropping your rows, comment this out:
+    // if (row.volume == 0 && row.openInterest == 0)     return true; 
+
+    return false;
+}
 std::vector<OptionRow> CSVParser::load(const std::string& filepath) {
     std::ifstream file(filepath);
     if (!file.is_open()) {

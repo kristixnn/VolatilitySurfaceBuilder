@@ -6,6 +6,7 @@
 #include <map>
 #include <stdexcept>
 #include <numeric>
+#include <filesystem>
 
 VolumeSurface::VolumeSurface(const std::vector<OptionRow>& rows) {
 	if (rows.empty())
@@ -110,7 +111,18 @@ double VolumeSurface::interpolate(double strike, double T) const {
 void VolumeSurface::exportToCSV(const std::string& outputPath,
     int strikeSteps,
     int expirySteps) const {
+
+    std::filesystem::path path(outputPath);
+    if (path.has_parent_path()) {
+        std::filesystem::create_directories(path.parent_path());
+    }
+
     std::ofstream file(outputPath);
+    if (!file.is_open()) {
+        throw std::runtime_error("VolSurface: cannot open " + outputPath);
+    }
+
+    
     if (!file.is_open()) {
         std::cerr << "VolSurface: cannot open " << outputPath << "\n";
         return;

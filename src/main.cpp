@@ -16,7 +16,7 @@ int main() {
         std::cerr << "Could not read spot.txt — using fallback 284.18\n";
         S = 284.18;
     }
-
+    
     //load market data
     std::string dataPath = "../../data/raw/aapl_options.csv";
     auto rows = CSVParser::load(dataPath);
@@ -32,7 +32,7 @@ int main() {
     rows.erase(
         std::remove_if(rows.begin(), rows.end(), [S](const OptionRow& row) {
             double moneyness = row.strike / S;
-            return moneyness < 0.70 || moneyness > 1.30;
+            return moneyness < 0.40 || moneyness > 1.60;
             }),
         rows.end()
     );

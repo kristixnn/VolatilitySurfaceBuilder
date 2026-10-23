@@ -19,6 +19,7 @@ def pull(ticker_symbol: str, output_path: str) -> None:
         chain = ticker.option_chain(expiry)
         for df, opt_type in [(chain.calls, "call"), (chain.puts, "put")]:
             df = df.copy()
+            df["ticker"] = ticker_symbol
             df["optionType"] = opt_type
             df["expiry"]     = expiry
             rows.append(df)
@@ -27,7 +28,7 @@ def pull(ticker_symbol: str, output_path: str) -> None:
 
     # Keep only the columns your C++ parser expects
     combined = combined[[
-        "expiry", "optionType", "strike",
+        "ticker","expiry", "optionType", "strike",
         "bid", "ask", "lastPrice",
         "volume", "openInterest"
     ]].copy()
